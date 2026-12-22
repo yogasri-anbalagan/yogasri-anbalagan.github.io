@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Lets us write dark:bg-... classes, driven by a "dark" class on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Colours that change between light and dark */
+:root {
+  --page: #ffffff;
+  --ink: #261a66;
+  --muted: #5a5280;
+  --surface: #f1effa;
+  --tint: #fff1ea;
+  --contact: #261a66;
+}
+
+.dark {
+  --page: #140e38;
+  --ink: #ffffff;
+  --muted: #bdb7e4;
+  --surface: #221a5c;
+  --tint: #2a2070;
+  --contact: #2e2478;
+}
+
+/* Tailwind colour names that read from the variables above */
+@theme inline {
+  --color-brand-orange: #ef5f18;
+  --color-brand-deep: #261a66;
+  --color-brand-purple: var(--ink);
+  --color-brand-muted: var(--muted);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-tint: var(--tint);
+  --color-contact: var(--contact);
+}
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --animate-fade-up: fade-up 0.5s ease backwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section {
+  scroll-margin-top: 80px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
